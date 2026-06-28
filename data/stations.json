@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Pudong Driver Rest Hub",
+    "address": "No. 88 Century Avenue, Pudong New Area, Shanghai",
+    "lat": 31.2304,
+    "lng": 121.5057,
+    "openingHours": "24 hours",
+    "amenities": ["Restrooms", "Hot water", "Phone charging", "Microwave"]
+  },
+  {
+    "id": 2,
+    "name": "Jing'an Courier Lounge",
+    "address": "No. 1266 West Nanjing Road, Jing'an District, Shanghai",
+    "lat": 31.2286,
+    "lng": 121.4453,
+    "openingHours": "6:00 AM – 11:00 PM",
+    "amenities": ["Restrooms", "Air conditioning", "Water dispenser", "First aid kit"]
+  },
+  {
+    "id": 3,
+    "name": "Minhang Express Rest Point",
+    "address": "No. 555 Humin Road, Minhang District, Shanghai",
+    "lat": 31.1123,
+    "lng": 121.3812,
+    "openingHours": "7:00 AM – 10:00 PM",
+    "amenities": ["Restrooms", "Parking", "Vending machines", "Wi-Fi"]
+  }
+]
