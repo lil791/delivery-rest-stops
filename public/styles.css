@@ -1,4 +1,4 @@
-/* Basic page layout and map styling */
+/* Iteration 1 — basic list layout */
 
 * {
   box-sizing: border-box;
@@ -30,16 +30,15 @@ header p {
   opacity: 0.9;
 }
 
-/* Map container — Leaflet needs an explicit height */
-#map {
-  height: calc(100vh - 120px);
-  min-height: 400px;
-  width: 100%;
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem;
 }
 
 .status {
   text-align: center;
-  padding: 0.75rem;
+  padding: 0.75rem 0 1rem;
   font-size: 0.9rem;
   color: #555;
 }
@@ -48,19 +47,28 @@ header p {
   color: #c62828;
 }
 
-/* Popup content inside map markers */
-.popup-title {
-  font-weight: 600;
-  font-size: 1rem;
+.station-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.station-item {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.station-name {
+  font-size: 1.1rem;
   margin-bottom: 0.35rem;
+  color: #1565c0;
 }
 
-.popup-section {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-}
-
-/* Bullet list inside popups */
-.popup-amenities {
-  margin: 0.25rem 0 0 1.1rem;
+.station-address {
+  font-size: 0.95rem;
+  color: #444;
 }

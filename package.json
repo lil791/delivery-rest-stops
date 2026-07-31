@@ -1,12 +1,13 @@
 {
   "name": "delivery-rest-stops",
   "version": "1.0.0",
-  "description": "A beginner-friendly map of delivery driver rest stops in Shanghai",
+  "description": "A beginner-friendly list of delivery driver rest stops in Shanghai",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node scripts/smoke-test.js"
   },
-  "keywords": ["express", "leaflet", "shanghai", "rest-stops"],
+  "keywords": ["express", "shanghai", "rest-stops"],
   "author": "",
   "license": "MIT",
   "dependencies": {

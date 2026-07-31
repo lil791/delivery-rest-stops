@@ -1,53 +1,27 @@
 /**
- * Frontend logic for the Shanghai rest-stops map.
- *
- * Steps:
- *  1. Create a Leaflet map centred on Shanghai
- *  2. Fetch station data from our Express API
- *  3. Add a marker (with popup) for each station
+ * Iteration 1 — fetch stations from the API and render a simple list.
  */
 
-// Shanghai city centre coordinates [latitude, longitude]
-const SHANGHAI_CENTER = [31.2304, 121.4737];
-const DEFAULT_ZOOM = 11;
-
-// Grab references to DOM elements we will update
 const statusEl = document.getElementById("status");
+const listEl = document.getElementById("station-list");
 
-/**
- * Build the HTML string shown inside a marker popup.
- */
-function buildPopupContent(station) {
-  // Join amenities array into a bullet list
-  const amenitiesList = station.amenities
-    .map((item) => `<li>${item}</li>`)
-    .join("");
+function renderStation(station) {
+  const item = document.createElement("li");
+  item.className = "station-item";
 
-  return `
-    <div class="popup-title">${station.name}</div>
-    <div class="popup-section"><strong>Address:</strong> ${station.address}</div>
-    <div class="popup-section"><strong>Hours:</strong> ${station.openingHours}</div>
-    <div class="popup-section">
-      <strong>Amenities:</strong>
-      <ul class="popup-amenities">${amenitiesList}</ul>
-    </div>
-  `;
+  const name = document.createElement("h2");
+  name.className = "station-name";
+  name.textContent = station.name;
+
+  const address = document.createElement("p");
+  address.className = "station-address";
+  address.textContent = station.address;
+
+  item.append(name, address);
+  return item;
 }
 
-/**
- * Initialise the map and load stations from the API.
- */
-async function initMap() {
-  // Step 1 — create the map and add OpenStreetMap tiles
-  const map = L.map("map").setView(SHANGHAI_CENTER, DEFAULT_ZOOM);
-
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-  }).addTo(map);
-
-  // Step 2 — fetch station data from our backend
+async function loadStations() {
   try {
     const response = await fetch("/api/stations");
 
@@ -56,21 +30,16 @@ async function initMap() {
     }
 
     const stations = await response.json();
+    listEl.replaceChildren(...stations.map(renderStation));
 
-    // Step 3 — add one marker per station
-    stations.forEach((station) => {
-      const marker = L.marker([station.lat, station.lng]).addTo(map);
-      marker.bindPopup(buildPopupContent(station));
-    });
-
-    // Update the status message
-    statusEl.textContent = `${stations.length} rest stop(s) loaded. Click a marker for details.`;
+    statusEl.textContent = `${stations.length} rest stop(s) loaded.`;
+    statusEl.classList.remove("error");
   } catch (error) {
     console.error("Failed to load stations:", error);
+    listEl.replaceChildren();
     statusEl.textContent = "Could not load station data. Is the server running?";
     statusEl.classList.add("error");
   }
 }
 
-// Run when the page has finished loading
-initMap();
+loadStations();

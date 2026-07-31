@@ -1,24 +1,30 @@
 # Delivery Rest Stops
 
-A beginner-friendly web app that shows delivery driver rest stops on an interactive map of Shanghai.
+A beginner-friendly web app that shows delivery driver rest stops in Shanghai.
 
-Built with **Node.js**, **Express**, plain **HTML/CSS/JavaScript**, and **Leaflet** (map library).
+Built with **Node.js**, **Express**, and plain **HTML/CSS/JavaScript**.
+
+> **MVP Iteration 1** — Backend API + station list view (map coming in Iteration 2).
 
 ## What it does
 
-- Serves a web page with a map centred on Shanghai
+- Serves a web page listing rest stops in Shanghai
 - Loads rest-stop data from a JSON file via a simple API
-- Displays markers on the map; click a marker to see name, address, opening hours, and amenities
+- Shows each stop's name and address in a card list
 
 ## Project structure
 
 ```
 delivery-rest-stops/
-├── server.js           # Express backend (API + static files)
-├── package.json        # Project metadata and dependencies
+├── server.js              # Express backend (API + static files)
+├── package.json           # Project metadata and dependencies
+├── scripts/
+│   └── smoke-test.js      # CI smoke tests (run against live server)
+├── .github/workflows/
+│   └── ci.yml             # GitHub Actions CI pipeline
 ├── data/
-│   └── stations.json   # Sample rest-stop data (3 Shanghai locations)
-├── public/             # Frontend files served to the browser
+│   └── stations.json      # Sample rest-stop data (3 Shanghai locations)
+├── public/                # Frontend files served to the browser
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
@@ -56,18 +62,27 @@ You should see:
 
 ```
 Server running at http://localhost:3000
-Open http://localhost:3000 in your browser to see the map.
+Open http://localhost:3000 in your browser to see the station list.
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Test
+
+With the server running in another terminal:
+
+```bash
+npm test
+```
+
 ## API
 
-| Method | Path           | Description                          |
-|--------|----------------|--------------------------------------|
+| Method | Path            | Description                          |
+|--------|-----------------|--------------------------------------|
+| GET    | `/health`       | Liveness check — returns `{ "status": "ok" }` |
 | GET    | `/api/stations` | Returns all rest-stop entries as JSON |
 
-Example response:
+Example response for `/api/stations`:
 
 ```json
 [
@@ -90,15 +105,14 @@ Edit `data/stations.json` to add, remove, or change rest stops. Each station nee
 - `id` — unique number
 - `name` — display name
 - `address` — street address
-- `lat` / `lng` — coordinates (use [OpenStreetMap](https://www.openstreetmap.org/) to find them)
+- `lat` / `lng` — coordinates (used in a later iteration)
 - `openingHours` — e.g. `"24 hours"` or `"9:00 AM – 6:00 PM"`
 - `amenities` — array of strings, e.g. `["Restrooms", "Wi-Fi"]`
 
-Restart the server after changing the JSON file (or just refresh the page — the API reads the file on each request).
+Refresh the page after changing the JSON file — the API reads the file on each request.
 
 ## Troubleshooting
 
-- **Blank map** — Check the browser console (F12) for errors. Make sure you have internet access (Leaflet tiles load from a CDN).
 - **"Could not load station data"** — Confirm the server is running with `npm start` and that `data/stations.json` exists.
 - **Port already in use** — Run on a different port: `PORT=3001 npm start`
 

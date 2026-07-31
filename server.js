@@ -3,7 +3,7 @@
  *
  * This file starts a small web server that:
  *  1. Serves static files (HTML, CSS, JS) from the "public" folder
- *  2. Provides a JSON API at GET /api/stations
+ *  2. Provides JSON APIs at GET /health and GET /api/stations
  */
 
 const express = require("express");
@@ -21,7 +21,12 @@ const PORT = process.env.PORT || 3000;
 // For example, public/index.html becomes available at http://localhost:3000/
 app.use(express.static(path.join(__dirname, "public")));
 
-// ── API route ────────────────────────────────────────────────────────────────
+// ── API routes ───────────────────────────────────────────────────────────────
+// GET /health — simple liveness check for CI and monitoring
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
 // GET /api/stations — read stations.json and return it as JSON
 app.get("/api/stations", (req, res) => {
   const filePath = path.join(__dirname, "data", "stations.json");
@@ -48,5 +53,5 @@ app.get("/api/stations", (req, res) => {
 // ── Start the server ─────────────────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
-  console.log(`Open http://localhost:${PORT} in your browser to see the map.`);
+  console.log(`Open http://localhost:${PORT} in your browser to see the station list.`);
 });
