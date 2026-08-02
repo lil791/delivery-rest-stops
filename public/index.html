@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shanghai Delivery Rest Stops</title>
+  <title data-i18n="page.title">上海配送休息站</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -14,29 +14,97 @@
 </head>
 <body>
   <header>
-    <h1>Shanghai Delivery Rest Stops</h1>
-    <p>Find nearby rest points for delivery drivers across the city.</p>
+    <div class="header-top">
+      <div class="header-text">
+        <h1 data-i18n="header.title">上海配送休息站</h1>
+        <p data-i18n="header.subtitle">为全市配送骑手提供附近休息点查询服务。</p>
+      </div>
+      <div class="header-actions">
+        <nav class="page-nav">
+          <a href="/" class="active" data-i18n="nav.map">休息站地图</a>
+          <a href="/chat" data-i18n="nav.chat">群聊聊天室</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language">
+          <button type="button" id="lang-zh" data-lang="zh" class="lang-btn active">中文</button>
+          <button type="button" id="lang-en" data-lang="en" class="lang-btn">English</button>
+        </nav>
+      </div>
+    </div>
   </header>
 
   <main>
     <section class="controls">
-      <button id="nearby-btn" type="button">Find nearby stops</button>
-      <button id="show-all-btn" type="button" class="secondary" hidden>Show all stops</button>
+      <button id="nearby-btn" type="button" data-i18n="btn.nearby">查找附近休息站</button>
+      <button id="show-all-btn" type="button" class="secondary" hidden data-i18n="btn.showAll">显示全部休息站</button>
     </section>
 
-    <p id="status" class="status">Loading stations…</p>
+    <p id="status" class="status" data-i18n="status.loading">正在加载休息站…</p>
 
     <div class="layout">
-      <div id="map" class="map" aria-label="Map of rest stops in Shanghai"></div>
+      <div id="map" class="map" data-i18n-attr="aria-label:map.ariaLabel" aria-label="上海配送休息站地图"></div>
       <ul id="station-list" class="station-list" aria-live="polite"></ul>
     </div>
   </main>
+
+  <!-- 提交反馈弹窗 -->
+  <div id="feedback-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="feedback-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+      <h2 id="feedback-modal-title" data-i18n="report.modal.title">站点状态反馈</h2>
+      <div class="station-preview">
+        <p id="feedback-station-name" class="station-preview-name"></p>
+        <p id="feedback-station-address" class="station-preview-address"></p>
+      </div>
+      <form id="feedback-form" class="report-form">
+        <input type="hidden" id="feedback-station-id" name="stationId" />
+        <div class="form-row">
+          <label for="feedback-status" data-i18n="report.field.status">反馈状态</label>
+          <select id="feedback-status" name="status" required>
+            <option value="closed" data-i18n="report.status.closed">点位失效</option>
+            <option value="fault" data-i18n="report.status.fault">设施故障</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="feedback-note" data-i18n="report.field.note">文字备注</label>
+          <textarea id="feedback-note" name="note" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="feedback-photo" data-i18n="report.field.photo">现场照片（可选）</label>
+          <input id="feedback-photo" name="photo" type="file" accept="image/*" />
+        </div>
+        <p id="feedback-error" class="form-error" hidden></p>
+        <div class="modal-actions">
+          <button type="button" id="feedback-cancel" class="secondary" data-i18n="report.cancel">取消</button>
+          <button type="submit" data-i18n="report.submit">提交反馈</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 查看反馈记录弹窗 -->
+  <div id="history-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="history-backdrop"></div>
+    <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <h2 id="history-modal-title" data-i18n="report.history.title">反馈记录</h2>
+      <div class="station-preview">
+        <p id="history-station-name" class="station-preview-name"></p>
+        <p id="history-station-address" class="station-preview-address"></p>
+      </div>
+      <p id="history-count" class="history-count"></p>
+      <ul id="history-list" class="history-list"></ul>
+      <div class="modal-actions">
+        <button type="button" id="history-close" data-i18n="report.history.close">关闭</button>
+      </div>
+    </div>
+  </div>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

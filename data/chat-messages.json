@@ -1,0 +1,24 @@
+[
+  {
+    "id": "9ff6f365-3c84-47ef-a26e-80e7bb61022f",
+    "type": "system",
+    "nickname": "System",
+    "text": "骑手A 提交了点位反馈",
+    "createdAt": "2026-08-02T12:51:11.716Z"
+  },
+  {
+    "id": "598a7365-b228-4ba0-8848-6cb4fdd922bc",
+    "type": "system",
+    "nickname": "System",
+    "text": "反馈测试 对【浦东骑手休息站】提交状态反馈",
+    "createdAt": "2026-08-02T12:58:33.756Z"
+  },
+  {
+    "id": "ba7e9ef1-9a50-496b-bdcd-98d10fdeb373",
+    "type": "user",
+    "userId": "b5299b0e-cf94-4d9c-9856-895f64f730b8",
+    "nickname": "88",
+    "text": "12",
+    "createdAt": "2026-08-02T13:00:53.398Z"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "5202a33e-07c9-4c35-82b6-13e42f33ab00",
+    "userId": "7cd7b763-05c2-4a6c-8101-677785d82191",
+    "nickname": "骑手A",
+    "lat": 31.24,
+    "lng": 121.48,
+    "name": "测试点",
+    "address": "地址1",
+    "status": "new",
+    "note": "备注",
+    "photoUrl": null,
+    "createdAt": "2026-08-02T12:51:11.715Z"
+  },
+  {
+    "id": "a03bb85a-1332-4fda-bf02-c51e28f308d7",
+    "userId": "af7b4a6a-55b7-4af6-9296-fb9b6b58d39c",
+    "nickname": "反馈测试",
+    "stationId": 1,
+    "lat": 31.2304,
+    "lng": 121.5057,
+    "name": "浦东骑手休息站",
+    "address": "上海市浦东新区世纪大道88号",
+    "status": "fault",
+    "note": "厕所坏了",
+    "photoUrl": null,
+    "createdAt": "2026-08-02T12:58:33.755Z"
+  }
+]

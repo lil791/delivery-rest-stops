@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="register.page.title">骑手注册</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-text">
+        <h1 data-i18n="register.title">加入骑手群聊</h1>
+        <p data-i18n="register.subtitle">输入昵称即可注册，加入全局公共骑手群。</p>
+      </div>
+      <nav class="lang-switch" aria-label="Language">
+        <button type="button" id="lang-zh" data-lang="zh" class="lang-btn active">中文</button>
+        <button type="button" id="lang-en" data-lang="en" class="lang-btn">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <form id="register-form" class="auth-card">
+      <label for="nickname" data-i18n="register.nickname">骑手昵称</label>
+      <input
+        id="nickname"
+        name="nickname"
+        type="text"
+        maxlength="20"
+        required
+        data-i18n-placeholder="register.nicknamePlaceholder"
+        placeholder="请输入 2-20 个字符的昵称"
+      />
+      <p id="register-error" class="form-error" hidden></p>
+      <button type="submit" data-i18n="register.submit">注册并进入群聊</button>
+    </form>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

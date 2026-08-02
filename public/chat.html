@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="chat.page.title">骑手群聊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-text">
+        <h1 data-i18n="chat.title">全局公共骑手群</h1>
+        <p data-i18n="chat.subtitle">所有注册骑手在同一群组实时交流</p>
+      </div>
+      <div class="header-actions">
+        <nav class="page-nav">
+          <a href="/" data-i18n="nav.map">休息站地图</a>
+          <a href="/chat" class="active" data-i18n="nav.chat">群聊聊天室</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language">
+          <button type="button" id="lang-zh" data-lang="zh" class="lang-btn active">中文</button>
+          <button type="button" id="lang-en" data-lang="en" class="lang-btn">English</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="chat-main">
+    <aside class="online-panel">
+      <h2 id="online-title" data-i18n="chat.onlineEmpty">暂无在线骑手</h2>
+      <ul id="online-list" class="online-list"></ul>
+    </aside>
+
+    <section class="chat-panel">
+      <ul id="chat-messages" class="chat-messages" aria-live="polite">
+        <li class="chat-placeholder" data-i18n="chat.loading">正在加载聊天记录…</li>
+      </ul>
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          data-i18n-placeholder="chat.inputPlaceholder"
+          placeholder="输入消息，按 Enter 发送…"
+        />
+        <button type="submit" data-i18n="chat.send">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="i18n.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
