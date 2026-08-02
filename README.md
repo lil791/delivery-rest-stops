@@ -4,13 +4,14 @@ A beginner-friendly web app that shows delivery driver rest stops in Shanghai.
 
 Built with **Node.js**, **Express**, and plain **HTML/CSS/JavaScript**.
 
-> **MVP Iteration 1** — Backend API + station list view (map coming in Iteration 2).
+> **MVP Iteration 2** — Interactive map with markers and nearby search.
 
 ## What it does
 
-- Serves a web page listing rest stops in Shanghai
+- Serves a web page with an interactive map centred on Shanghai
 - Loads rest-stop data from a JSON file via a simple API
-- Shows each stop's name and address in a card list
+- Displays markers on the map; click a marker to see name, address, hours, and amenities
+- **Find nearby stops** uses your browser location and sorts results by distance
 
 ## Project structure
 
@@ -62,7 +63,7 @@ You should see:
 
 ```
 Server running at http://localhost:3000
-Open http://localhost:3000 in your browser to see the station list.
+Open http://localhost:3000 in your browser to see the map and station list.
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -77,10 +78,23 @@ npm test
 
 ## API
 
-| Method | Path            | Description                          |
-|--------|-----------------|--------------------------------------|
-| GET    | `/health`       | Liveness check — returns `{ "status": "ok" }` |
-| GET    | `/api/stations` | Returns all rest-stop entries as JSON |
+| Method | Path                    | Description                          |
+|--------|-------------------------|--------------------------------------|
+| GET    | `/health`               | Liveness check — returns `{ "status": "ok" }` |
+| GET    | `/api/stations`         | Returns all rest-stop entries as JSON |
+| GET    | `/api/stations/nearby`  | Returns stops sorted by distance from `lat` and `lng` query params |
+
+### Nearby search
+
+```
+GET /api/stations/nearby?lat=31.2304&lng=121.4737
+```
+
+Each item includes a `distanceKm` field. Optional `limit` caps how many results are returned:
+
+```
+GET /api/stations/nearby?lat=31.2304&lng=121.4737&limit=5
+```
 
 Example response for `/api/stations`:
 

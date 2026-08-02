@@ -1,4 +1,4 @@
-/* Iteration 1 — basic list layout */
+/* Iteration 2 — map + list layout with nearby search */
 
 * {
   box-sizing: border-box;
@@ -31,9 +31,37 @@ header p {
 }
 
 main {
-  max-width: 720px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 1.25rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.controls button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #1565c0;
+  color: #fff;
+}
+
+.controls button.secondary {
+  background: #fff;
+  color: #1565c0;
+  border: 1px solid #1565c0;
+}
+
+.controls button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .status {
@@ -47,11 +75,29 @@ main {
   color: #c62828;
 }
 
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.map {
+  width: 100%;
+  height: 420px;
+  border-radius: 8px;
+  border: 1px solid #dde3ea;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  z-index: 0;
+}
+
 .station-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  max-height: 420px;
+  overflow-y: auto;
 }
 
 .station-item {
@@ -60,15 +106,58 @@ main {
   border-radius: 8px;
   padding: 1rem 1.25rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.station-item:hover {
+  border-color: #1565c0;
 }
 
 .station-name {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 0.35rem;
   color: #1565c0;
 }
 
 .station-address {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #444;
+}
+
+.station-distance {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.popup-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  color: #1565c0;
+}
+
+.popup-section {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.popup-amenities {
+  margin: 0.25rem 0 0 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map {
+    height: 320px;
+  }
+
+  .station-list {
+    max-height: none;
+  }
 }
